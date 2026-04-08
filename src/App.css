@@ -1,0 +1,90 @@
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #1890ff;
+  font-size: 28px;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  font-size: 18px;
+  color: #666;
+}
+
+.selector-card {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.selector-card .label {
+  margin-right: 12px;
+  font-size: 16px;
+  color: #666;
+}
+
+.year-cards {
+  margin-bottom: 16px;
+}
+
+.year-card {
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.year-card.active {
+  border-color: #1890ff;
+  box-shadow: 0 2px 12px rgba(24, 144, 255, 0.3);
+}
+
+.year-card .extra-stats {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #999;
+  display: flex;
+  justify-content: space-between;
+}
+
+.chart-card {
+  margin-bottom: 16px;
+}
+
+.chart-card .echarts-for-react {
+  border-radius: 8px;
+}
+
+.table-card {
+  margin-bottom: 16px;
+}
+
+.legend-card {
+  margin-bottom: 16px;
+}
+
+.legend-item {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .title {
+    font-size: 20px;
+  }
+
+  .year-card .extra-stats {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
