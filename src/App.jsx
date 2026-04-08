@@ -216,12 +216,12 @@ function App() {
         {/* AQI 说明 */}
         <Card title="AQI 等级说明" className="legend-card">
           <Row gutter={[16, 8]}>
-            <Col><span className="legend-item" style={{ background: '#00e400' }}>0-50 优</span></Col>
-            <Col><span className="legend-item" style={{ background: '#ffff00' }}>51-100 良</span></Col>
-            <Col><span className="legend-item" style={{ background: '#ff7e00' }}>101-150 轻度污染</span></Col>
-            <Col><span className="legend-item" style={{ background: '#ff0000' }}>151-200 中度污染</span></Col>
-            <Col><span className="legend-item" style={{ background: '#99004c' }}>201-300 重度污染</span></Col>
-            <Col><span className="legend-item" style={{ background: '#7e0023' }}>300+ 严重污染</span></Col>
+            <Col><span className="legend-item" style={{ background: '#59b61f' }}>0-50 优</span></Col>
+            <Col><span className="legend-item" style={{ background: '#eec732' }}>51-100 良</span></Col>
+            <Col><span className="legend-item" style={{ background: '#ea8c34' }}>101-150 轻度污染</span></Col>
+            <Col><span className="legend-item" style={{ background: '#e95478' }}>151-200 中度污染</span></Col>
+            <Col><span className="legend-item" style={{ background: '#b33fba' }}>201-300 重度污染</span></Col>
+            <Col><span className="legend-item" style={{ background: '#c92033' }}>300+ 严重污染</span></Col>
           </Row>
         </Card>
       </div>
@@ -229,15 +229,15 @@ function App() {
   )
 }
 
-// 根据 AQI 值获取颜色
+// 根据 AQI 值获取颜色（与 AQI 等级说明一致）
 function getColorByAQI(aqi) {
   const val = parseFloat(aqi)
-  if (val <= 50) return '#00e400'
-  if (val <= 100) return '#3f950b'
-  if (val <= 150) return '#ff7e00'
-  if (val <= 200) return '#ff0000'
-  if (val <= 300) return '#99004c'
-  return '#7e0023'
+  if (val <= 50) return '#59b61f'      // 优
+  if (val <= 100) return '#eec732'     // 良
+  if (val <= 150) return '#ea8c34'     // 轻度污染
+  if (val <= 200) return '#e95478'     // 中度污染
+  if (val <= 300) return '#b33fba'     // 重度污染
+  return '#c92033'                      // 严重污染
 }
 
 // 获取 AQI 等级
