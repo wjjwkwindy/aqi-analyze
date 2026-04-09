@@ -51,12 +51,33 @@ function App() {
       const validDays = days.filter((d) => d.value !== 0);
       const total = validDays.reduce((sum, d) => sum + d.value, 0);
       const count = validDays.length;
+
+      // 计算各 AQI 等级天数
+      const levelDays = {
+        excellent: 0,    // 优 0-50
+        good: 0,         // 良 51-100
+        light: 0,        // 轻度污染 101-150
+        medium: 0,       // 中度污染 151-200
+        heavy: 0,        // 重度污染 201-300
+        serious: 0       // 严重污染 300+
+      };
+      validDays.forEach((d) => {
+        const val = d.value;
+        if (val <= 50) levelDays.excellent++;
+        else if (val <= 100) levelDays.good++;
+        else if (val <= 150) levelDays.light++;
+        else if (val <= 200) levelDays.medium++;
+        else if (val <= 300) levelDays.heavy++;
+        else levelDays.serious++;
+      });
+
       return {
         year,
         average: count > 0 ? (total / count).toFixed(1) : '0',
         count,
         min: validDays.length > 0 ? Math.min(...validDays.map((d) => d.value)) : 0,
         max: validDays.length > 0 ? Math.max(...validDays.map((d) => d.value)) : 0,
+        levelDays,
       };
     });
     setYearlyAverages(averages);
@@ -243,7 +264,7 @@ function App() {
 
         {/* 年度卡片 */}
         <Row gutter={[16, 16]} className="year-cards">
-          {yearlyAverages.map(({ year, average, min, max, count }) => (
+          {yearlyAverages.map(({ year, average, min, max, count, levelDays }) => (
             <Col xs={24} sm={12} md={8} lg={4} key={year}>
               <Card
                 className={`year-card ${year === selectedYear ? 'active' : ''}`}
@@ -269,6 +290,14 @@ function App() {
                   <span>
                     范围：{min}-{max}
                   </span>
+                </div>
+                <div className="level-days">
+                  <span style={{ color: AQI_COLORS.EXCELLENT }}>优:{levelDays.excellent}</span>
+                  <span style={{ color: AQI_COLORS.GOOD }}>良:{levelDays.good}</span>
+                  <span style={{ color: AQI_COLORS.LIGHT_POLLUTION }}>轻:{levelDays.light}</span>
+                  <span style={{ color: AQI_COLORS.MEDIUM_POLLUTION }}>中:{levelDays.medium}</span>
+                  <span style={{ color: AQI_COLORS.HEAVY_POLLUTION }}>重:{levelDays.heavy}</span>
+                  <span style={{ color: AQI_COLORS.SERIOUS_POLLUTION }}>严:{levelDays.serious}</span>
                 </div>
               </Card>
             </Col>
