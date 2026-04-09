@@ -47,14 +47,16 @@ function App() {
     const years = Object.keys(data).sort();
     const averages = years.map((year) => {
       const days = data[year];
-      const total = days.reduce((sum, d) => sum + d.value, 0);
-      const count = days.length;
+      // 跳过值为 0 的数据（可能为无效数据）
+      const validDays = days.filter((d) => d.value !== 0);
+      const total = validDays.reduce((sum, d) => sum + d.value, 0);
+      const count = validDays.length;
       return {
         year,
-        average: (total / count).toFixed(1),
+        average: count > 0 ? (total / count).toFixed(1) : '0',
         count,
-        min: Math.min(...days.map((d) => d.value)),
-        max: Math.max(...days.map((d) => d.value)),
+        min: validDays.length > 0 ? Math.min(...validDays.map((d) => d.value)) : 0,
+        max: validDays.length > 0 ? Math.max(...validDays.map((d) => d.value)) : 0,
       };
     });
     setYearlyAverages(averages);
@@ -67,11 +69,15 @@ function App() {
     const days = aqiData[selectedYear] || [];
     const monthGroups = {};
 
-    // 清空并重新收集日历数据
-    const calendarPoints = days.map(({ day, value }) => [day, value]);
+    // 清空并重新收集日历数据（跳过值为 0 的数据）
+    const calendarPoints = days
+      .filter(({ value }) => value !== 0)
+      .map(({ day, value }) => [day, value]);
     setCalendarData(calendarPoints);
 
     days.forEach(({ day, value }) => {
+      // 跳过值为 0 的数据
+      if (value === 0) return;
       const month = day.split('-')[1];
       if (!monthGroups[month]) {
         monthGroups[month] = [];
