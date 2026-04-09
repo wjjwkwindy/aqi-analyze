@@ -7,12 +7,6 @@ import './App.css';
 
 // AQI 颜色配置（与 AQI 等级说明一致）
 const AQI_COLORS = {
-  // EXCELLENT: '#59b61f',      // 优 0-50
-  // GOOD: '#eec732',           // 良 51-100
-  // LIGHT_POLLUTION: '#ea8c34', // 轻度污染 101-150
-  // MEDIUM_POLLUTION: '#e95478', // 中度污染 151-200
-  // HEAVY_POLLUTION: '#b33fba',  // 重度污染 201-300
-  // SERIOUS_POLLUTION: '#c92033' // 严重污染 300+
   EXCELLENT: '#059a65', // 优 0-50
   GOOD: '#ffdd33', // 良 51-100
   LIGHT_POLLUTION: '#fe9633', // 轻度污染 101-150
@@ -179,14 +173,14 @@ function App() {
 
   // 日历热力图配置
   const calendarOption = {
-    title: { text: `${selectedYear}年 AQI 日历热力图`, left: 'center' },
+    title: { text: `${selectedYear}年 AQI 日历热力图`, left: 'center', top: 5 },
     tooltip: {
       formatter: (params) => {
         return `${params.value[0]}: AQI ${params.value[1]} - ${getAQILevelText(params.value[1])}`;
       },
     },
     calendar: {
-      top: 60,
+      top: 50,
       left: 30,
       right: 30,
       cellSize: ['auto', 20],
@@ -197,22 +191,19 @@ function App() {
       yearLabel: { show: false },
     },
     visualMap: {
-      min: 0,
-      max: 300,
+      type: 'piecewise',
       calculable: true,
       orient: 'horizontal',
       left: 'center',
-      top: 10,
-      inRange: {
-        color: [
-          AQI_COLORS.EXCELLENT,
-          AQI_COLORS.GOOD,
-          AQI_COLORS.LIGHT_POLLUTION,
-          AQI_COLORS.MEDIUM_POLLUTION,
-          AQI_COLORS.HEAVY_POLLUTION,
-          AQI_COLORS.SERIOUS_POLLUTION,
-        ],
-      },
+      bottom: 0,
+      pieces: [
+        { min: 0, max: 50, label: '优', color: AQI_COLORS.EXCELLENT },
+        { min: 51, max: 100, label: '良', color: AQI_COLORS.GOOD },
+        { min: 101, max: 150, label: '轻度污染', color: AQI_COLORS.LIGHT_POLLUTION },
+        { min: 151, max: 200, label: '中度污染', color: AQI_COLORS.MEDIUM_POLLUTION },
+        { min: 201, max: 300, label: '重度污染', color: AQI_COLORS.HEAVY_POLLUTION },
+        { min: 301, label: '严重污染', color: AQI_COLORS.SERIOUS_POLLUTION }
+      ]
     },
     series: [
       {
