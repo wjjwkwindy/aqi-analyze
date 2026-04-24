@@ -83,6 +83,52 @@
   margin-bottom: 16px;
 }
 
+.epa-note {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+.epa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 8px;
+  max-height: 420px;
+  overflow: auto;
+}
+
+.epa-grid-item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.epa-grid-pm {
+  min-width: 24px;
+  font-weight: 700;
+  color: #262626;
+}
+
+.epa-grid-arrow {
+  color: #bfbfbf;
+}
+
+.epa-grid-aqi {
+  min-width: 28px;
+  font-weight: 700;
+}
+
+.epa-grid-level {
+  margin-left: auto;
+  font-size: 11px;
+}
+
 .legend-item {
   display: inline-block;
   padding: 4px 12px;
@@ -96,6 +142,25 @@
 @media (max-width: 768px) {
   .title {
     font-size: 20px;
+  }
+
+  .epa-note {
+    display: none;
+  }
+
+  .epa-grid {
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 6px;
+  }
+
+  .epa-grid-item {
+    padding: 5px 6px;
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .epa-grid-level {
+    font-size: 10px;
   }
 
   .year-card .extra-stats {

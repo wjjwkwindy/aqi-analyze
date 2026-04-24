@@ -8,7 +8,7 @@ import './App.css';
 // AQI 颜色配置（与 AQI 等级说明一致）
 const AQI_COLORS = {
   EXCELLENT: '#059a65', // 优 0-50
-  GOOD: '#ffdd33', // 良 51-100
+  GOOD: '#f5d223', // 良 51-100
   LIGHT_POLLUTION: '#fe9633', // 轻度污染 101-150
   MEDIUM_POLLUTION: '#ca0035', // 中度污染 151-200
   HEAVY_POLLUTION: '#970068', // 重度污染 201-300
@@ -23,6 +23,56 @@ const AQI_THRESHOLDS = {
   MEDIUM_POLLUTION: 200,
   HEAVY_POLLUTION: 300,
 };
+
+// EPA PM2.5计算
+const EPA_PM25_BREAKPOINTS = [
+  { cLow: 0.0, cHigh: 9.0, aqiLow: 0, aqiHigh: 50, label: '优', category: 'Good' },
+  { cLow: 9.1, cHigh: 35.4, aqiLow: 51, aqiHigh: 100, label: '良', category: 'Moderate' },
+  {
+    cLow: 35.5,
+    cHigh: 55.4,
+    aqiLow: 101,
+    aqiHigh: 150,
+    label: '敏感',
+    category: 'Unhealthy for SG',
+  },
+  {
+    cLow: 55.5,
+    cHigh: 125.4,
+    aqiLow: 151,
+    aqiHigh: 200,
+    label: '不健康',
+    category: 'Unhealthy',
+  },
+  {
+    cLow: 125.5,
+    cHigh: 225.4,
+    aqiLow: 201,
+    aqiHigh: 300,
+    label: '非常',
+    category: 'Very Unhealthy',
+  },
+  {
+    cLow: 225.5,
+    cHigh: 325.4,
+    aqiLow: 301,
+    aqiHigh: 500,
+    label: '有害',
+    category: 'Hazardous',
+  },
+];
+
+const EPA_PM25_TABLE_DATA = Array.from({ length: 201 }, (_, value) => {
+  const aqi = convertPm25ToUsEpaAqi(value);
+  const levelInfo = getEpaPm25LevelInfo(value);
+  return {
+    key: value,
+    pm25: value,
+    aqi,
+    level: levelInfo?.label ?? '',
+    category: levelInfo?.category ?? '',
+  };
+});
 
 function App() {
   const [aqiData, setAqiData] = useState(null);
@@ -387,8 +437,62 @@ function App() {
             </Col>
           </Row>
         </Card>
+
+        <Card
+          title="美国 EPA PM2.5 与 AQI 换算表"
+          extra={<span className="epa-note">按 EPA 2024-02-07 新标准，展示 0-200 μg/m³</span>}
+          className="table-card"
+        >
+          <div className="epa-grid">
+            {EPA_PM25_TABLE_DATA.map(({ key, pm25, aqi, level, category }) => (
+              <div key={key} className="epa-grid-item">
+                <span className="epa-grid-pm">{pm25}</span>
+                <span className="epa-grid-arrow">→</span>
+                <span
+                  className="epa-grid-aqi"
+                  style={{ color: getColorByAQI(aqi) }}
+                >
+                  {aqi}
+                </span>
+                <span
+                  className="epa-grid-level"
+                  style={{ color: getColorByAQI(aqi) }}
+                  title={category}
+                >
+                  {level}
+                </span>
+              </div>
+            ))}
+          </div>
+        </Card>
       </div>
     </ConfigProvider>
+  );
+}
+
+// 换算pm2.5浓度到Aqi
+function convertPm25ToUsEpaAqi(pm25) {
+  const truncated = Math.floor(pm25 * 10) / 10;
+  const breakpoint = EPA_PM25_BREAKPOINTS.find(
+    ({ cLow, cHigh }) => truncated >= cLow && truncated <= cHigh,
+  );
+
+  if (!breakpoint) {
+    return null;
+  }
+
+  const { cLow, cHigh, aqiLow, aqiHigh } = breakpoint;
+  return Math.round(
+    ((aqiHigh - aqiLow) / (cHigh - cLow)) * (truncated - cLow) + aqiLow,
+  );
+}
+
+function getEpaPm25LevelInfo(pm25) {
+  const truncated = Math.floor(pm25 * 10) / 10;
+  return (
+    EPA_PM25_BREAKPOINTS.find(
+      ({ cLow, cHigh }) => truncated >= cLow && truncated <= cHigh,
+    ) || null
   );
 }
 
