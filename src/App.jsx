@@ -74,6 +74,8 @@ const EPA_PM25_TABLE_DATA = Array.from({ length: 201 }, (_, value) => {
   };
 });
 
+const EPA_HIGHLIGHT_PM25_VALUES = new Set([0, 10, 36, 56, 126]);
+
 function App() {
   const [aqiData, setAqiData] = useState(null);
   const [selectedYear, setSelectedYear] = useState('2025');
@@ -445,7 +447,12 @@ function App() {
         >
           <div className="epa-grid">
             {EPA_PM25_TABLE_DATA.map(({ key, pm25, aqi, level, category }) => (
-              <div key={key} className="epa-grid-item">
+              <div
+                key={key}
+                className={`epa-grid-item ${
+                  EPA_HIGHLIGHT_PM25_VALUES.has(pm25) ? 'epa-grid-item-highlight' : ''
+                }`}
+              >
                 <span className="epa-grid-pm">{pm25}</span>
                 <span className="epa-grid-arrow">→</span>
                 <span
